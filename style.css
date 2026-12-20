@@ -67,3 +67,10 @@ footer a{color:var(--muted)}
 .page .app-icon{width:120px;height:120px;border-radius:28px}
 .features{list-style:none;padding:0;display:grid;gap:12px}
 .features li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+
+/* Legal pages */
+.legal h1{font-size:40px;margin:6px 0 4px}
+.legal h2{font-size:22px;margin:36px 0 10px}
+.legal p,.legal li{color:#d4d4dc}
+.legal li{margin:6px 0}
+.muted{color:var(--muted)!important}
