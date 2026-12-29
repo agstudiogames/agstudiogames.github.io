@@ -4,11 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rooftop Duel — AG Studio</title>
-<meta name="description" content="Rooftop Duel: quick cartoon blaster duels on the rooftops of a fog-covered city. By AG Studio.">
+<meta name="description" content="Rooftop Duel: quick cartoon blaster duels on the rooftops of a fog-covered city. Eight heroes, four rooftops, up to 4 v 4. By AG Studio.">
 <link rel="icon" href="../img/favicon.png">
 <meta property="og:title" content="Rooftop Duel">
-<meta property="og:image" content="../img/duel_hero.jpg">
+<meta property="og:description" content="Eight heroes. Four rooftops. One closing fog.">
+<meta property="og:image" content="https://agstudiogames.github.io/img/duel2_banner.jpg">
 <link rel="stylesheet" href="../style.css?v=4">
+<style>
+.duel{--gold:#ffc42e;--ink:#1d1238}
+.duel .banner{width:100%;max-height:78vh;aspect-ratio:2000/960;object-fit:cover;object-position:50% 40%}
+.duel .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.duel .intro{display:flex;align-items:center;gap:24px;padding:36px 0 8px}
+.duel .intro .app-icon{width:112px;height:112px;border-radius:26px;flex:none}
+.duel h1{margin:0 0 6px;font-size:clamp(34px,5vw,52px)}
+.duel .line{margin:0;color:#d4d4dc;font-size:19px}
+.duel .soon{display:inline-block;margin:20px 0 0;background:var(--gold);color:var(--ink);font-weight:700;padding:12px 22px;border-radius:14px}
+.duel .story{max-width:760px;font-size:19px;color:#d4d4dc;margin:24px 0 0}
+.duel h2{margin:72px 0 20px}
+.duel .strip{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.duel .strip img{width:100%;height:auto;border-radius:20px}
+.duel .strip img:first-child{grid-column:1/-1}
+.duel .heroes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.duel .hero-card{background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 45%,#120b22));border-radius:22px;padding:18px 18px 20px}
+.duel .hero-card img{height:220px;width:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+.duel .hero-card h3{margin:12px 0 0;font-size:24px}
+.duel .hero-card p{margin:6px 0 0;font-size:15px;line-height:1.45}
+.duel .hero-card .role{margin:0;font-weight:600;opacity:.9}
+.duel .roofs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.duel figure{margin:0}
+.duel figure img{width:100%;border-radius:18px}
+.duel figcaption{margin-top:10px;line-height:1.4}
+.duel figcaption span{display:block;color:var(--muted);font-size:15px}
+.duel .facts{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;color:#d4d4dc}
+.duel .facts b{color:#fff}
+.duel .help{color:var(--muted);margin-bottom:72px}
+@media (max-width:860px){.duel .heroes,.duel .roofs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.duel .banner{aspect-ratio:1;max-height:none}.duel .wrap{padding:0 18px}.duel .intro{gap:16px}.duel .intro .app-icon{width:84px;height:84px;border-radius:20px}.duel .strip,.duel .facts{grid-template-columns:1fr}.duel .hero-card{padding:14px}.duel .hero-card img{height:160px}.duel .heroes,.duel .roofs{gap:12px}.duel h2{margin-top:52px}}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -16,42 +48,62 @@
   <nav><a href="../#games">Games</a><a href="../#about">About</a><a href="../#contact">Contact</a></nav>
 </header>
 
-<div class="game-art" style="height:max(340px,22vw);background-position:center 40%;background-image:url(../img/duel_hero.jpg)"></div>
-
-<main class="page">
-  <div class="game-head">
-    <img class="app-icon" src="../img/duel_icon.jpg" alt="Rooftop Duel icon">
+<main class="duel">
+  <picture>
+    <source media="(max-width:560px)" srcset="../img/duel2_banner_phone.jpg">
+    <img class="banner" src="../img/duel2_banner.jpg" alt="The heroes of Rooftop Duel under the game's logo">
+  </picture>
+  <div class="wrap">
+  <div class="intro">
+    <img class="app-icon" src="../img/duel2_icon.jpg" alt="Rooftop Duel icon">
     <div>
-      <h1 style="font-size:40px;margin:0">Rooftop Duel</h1>
-      <p class="tag">Cartoon arena shooter · iPhone</p>
+      <h1>Rooftop Duel</h1>
+      <p class="line">Eight heroes. Four rooftops. One closing fog.</p>
     </div>
   </div>
-  <p style="margin:24px 0"><span class="badge">Coming soon on the App Store</span></p>
+  <p class="soon">Coming soon to the App Store for iPhone</p>
+  <p class="story">A glowing fog has covered the city, and everyone now lives on the rooftops. Pick a hero, grab a toy blaster and win quick 90-second rounds before the fog closes in.</p>
 
-  <p style="font-size:18px;color:#d4d4dc">A glowing fog has covered the city, and everyone now lives on the rooftops. Pick a hero, grab a toy blaster and win quick rounds before the fog closes in.</p>
-
-  <div class="shots wide">
-    <img src="../img/duel_shot1.jpg" alt="Home screen with the heroes Bolt and Brick">
-    <img src="../img/duel_shot2.jpg" alt="Choosing a hero, a team size and a rooftop">
-    <img src="../img/duel_shot3.jpg" alt="A two against two match on the Neon Market rooftop">
-    <img src="../img/duel_shot4.jpg" alt="A four against four match on the snowy Frost Peak rooftop">
+  <div class="strip">
+    <img src="../img/duel2_shot2.jpg" alt="A team of four heroes: Gizmo, Nova, Bolt and Brick">
+    <img src="../img/duel2_shot3.jpg" alt="Shooting across the Sunset Rooftop">
+    <img src="../img/duel2_shot4.jpg" alt="The start of round 1 in the snow on Frost Peak">
   </div>
 
-  <h2 style="font-size:28px;margin-top:40px">What's inside</h2>
-  <ul class="features">
-    <li>⏱️ <b>Quick matches</b>: 90-second rounds, best of three.</li>
-    <li>🦸 <b>Four heroes, four powers</b>: Bolt dashes, Brick raises a wall, Sable turns invisible and Gizmo drops a trap.</li>
-    <li>🏙️ <b>Four rooftops</b>: Sunset Rooftop, Neon Market, Sky Garden and Frost Peak, each bigger than the last.</li>
-    <li>👥 <b>Teams of up to four</b>: play one against one or with team-mates, against computer players.</li>
-    <li>🎁 <b>Loot crates</b> with toy blasters, shields and health.</li>
-    <li>🌫️ <b>The fog closes in</b>, and its little creatures chase whoever stands too close.</li>
-    <li>👕 <b>Locker</b>: win coins by playing and change your hero's clothes, shoes and blaster.</li>
-    <li>📴 <b>Plays offline</b>. No account needed.</li>
+  <h2>Meet the heroes</h2>
+  <ul class="heroes">
+    <li class="hero-card" style="--c:#17907f"><img src="../img/duel2_gizmo.webp" alt="Gizmo" loading="lazy"><h3>Gizmo</h3><p class="role">The tinkerer</p><p><b>Trap.</b> Drops a trap that hurts and freezes whoever steps on it.</p></li>
+    <li class="hero-card" style="--c:#e4599b"><img src="../img/duel2_nova.webp" alt="Nova" loading="lazy"><h3>Nova</h3><p class="role">The healer</p><p><b>Heal.</b> Gives health to her and to teammates close by.</p></li>
+    <li class="hero-card" style="--c:#f26a1b"><img src="../img/duel2_bolt.webp" alt="Bolt" loading="lazy"><h3>Bolt</h3><p class="role">The sprinter</p><p><b>Dash.</b> Bursts forward in a flash.</p></li>
+    <li class="hero-card" style="--c:#2468d8"><img src="../img/duel2_brick.webp" alt="Brick" loading="lazy"><h3>Brick</h3><p class="role">The builder</p><p><b>Wall.</b> Raises a wall that blocks shots.</p></li>
+    <li class="hero-card" style="--c:#7237bd"><img src="../img/duel2_sable.webp" alt="Sable" loading="lazy"><h3>Sable</h3><p class="role">The ghost</p><p><b>Vanish.</b> Turns invisible, until she fires.</p></li>
+    <li class="hero-card" style="--c:#cf2a36"><img src="../img/duel2_rocco.webp" alt="Rocco" loading="lazy"><h3>Rocco</h3><p class="role">The heavy</p><p><b>Stomp.</b> Hits enemies close to him and shoves them away.</p></li>
+    <li class="hero-card" style="--c:#3fa4dd"><img src="../img/duel2_frost.webp" alt="Frost" loading="lazy"><h3>Frost</h3><p class="role">The ice queen</p><p><b>Freeze.</b> Freezes the enemies around her.</p></li>
+    <li class="hero-card" style="--c:#dca008"><img src="../img/duel2_buzz.webp" alt="Buzz" loading="lazy"><h3>Buzz</h3><p class="role">The flyer</p><p><b>Hover.</b> Flies up and floats above the cover.</p></li>
   </ul>
 
-  <h2 style="font-size:28px;margin-top:40px">Support</h2>
-  <p style="color:#9b9ba8">Need help or found a bug? Write to <a href="mailto:ghizlane.amine01@gmail.com">ghizlane.amine01@gmail.com</a>.<br>
+  <h2>Four rooftops, each bigger than the last</h2>
+  <div class="roofs">
+    <figure><img src="../img/duel2_roof0.jpg" alt="Sunset Rooftop" loading="lazy"><figcaption><b>Sunset Rooftop</b><span>Small and fast</span></figcaption></figure>
+    <figure><img src="../img/duel2_roof1.jpg" alt="Neon Market" loading="lazy"><figcaption><b>Neon Market</b><span>Night, with glowing crates</span></figcaption></figure>
+    <figure><img src="../img/duel2_roof2.jpg" alt="Sky Garden" loading="lazy"><figcaption><b>Sky Garden</b><span>Wide and green</span></figcaption></figure>
+    <figure><img src="../img/duel2_roof3.jpg" alt="Frost Peak" loading="lazy"><figcaption><b>Frost Peak</b><span>The biggest one, in the snow</span></figcaption></figure>
+  </div>
+
+  <h2>What's inside</h2>
+  <ul class="facts">
+    <li><b>Quick matches.</b> 90-second rounds, best of three.</li>
+    <li><b>From 1 v 1 to 4 v 4.</b> Play alone or with teammates, against computer players.</li>
+    <li><b>Loot crates.</b> Find blasters, shields and health.</li>
+    <li><b>The fog closes in.</b> Its little creatures chase whoever stands too close.</li>
+    <li><b>Your style.</b> Win coins by playing and change your hero's clothes, shoes and blaster in the Locker.</li>
+    <li><b>Plays offline.</b> No account and no ads.</li>
+  </ul>
+
+  <h2>Support</h2>
+  <p class="help">Need help or found a bug? Write to <a href="mailto:ghizlane.amine01@gmail.com">ghizlane.amine01@gmail.com</a>.<br>
   <a href="privacy.html">Privacy policy</a></p>
+  </div>
 </main>
 
 <footer>
