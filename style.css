@@ -76,3 +76,6 @@ footer a{color:var(--muted)}
 .legal p,.legal li{color:#d4d4dc}
 .legal li{margin:6px 0}
 .muted{color:var(--muted)!important}
+
+.shots.wide{grid-template-columns:repeat(2,1fr)}
+.shots.wide img{aspect-ratio:19.5/9}
