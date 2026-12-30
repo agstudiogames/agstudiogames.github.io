@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your friend invites you — Rooftop Duel</title>
+<meta name="description" content="Tap to join your friend's room in Rooftop Duel.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.png">
+<meta property="og:title" content="Play Rooftop Duel with me!">
+<meta property="og:description" content="Tap to join my room.">
+<meta property="og:image" content="https://agstudiogames.github.io/img/duel2_banner.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,system-ui,sans-serif;color:#fff;background:#1d1238 url(../img/duel2_banner_phone.jpg) center/cover fixed}
+main{width:100%;max-width:420px;background:rgba(29,18,56,.94);border-radius:26px;padding:26px 24px;text-align:center}
+img{width:84px;height:84px;border-radius:20px}
+h1{font-size:26px;margin:14px 0 4px}p{margin:8px 0;line-height:1.45;color:#d9d3ea}
+.code{font-size:46px;font-weight:800;letter-spacing:.14em;margin:14px 0 14px .14em;color:#ffc42e}
+.go{display:block;background:#ffc42e;color:#1d1238;font-size:21px;font-weight:800;text-decoration:none;padding:17px;border-radius:16px}
+.small{font-size:15px;margin-top:18px}[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <img src="../img/duel2_icon.jpg" alt="">
+  <h1>Your friend invites you</h1>
+  <div id="good" hidden>
+    <p>Room code</p><div class="code" id="code"></div>
+    <a class="go" id="go" href="#">OPEN THE GAME</a>
+    <p class="small">Nothing happens? Open Rooftop Duel, tap PLAY VS HUMANS, then "Enter a code".</p>
+  </div>
+  <p id="bad" hidden>This link has no room code. Ask your friend to send it again.</p>
+  <p class="small">You don't have the game yet? It is still in testing, so ask your friend for access.</p>
+</main>
+<script>
+// The code stands after "#", so it never leaves this page: it is not sent to the website.
+const code = location.hash.slice(1).toUpperCase(), ok = /^[BCDFGHJKMNPQRTVWXY346789]{5}$/.test(code);
+document.getElementById(ok ? "good" : "bad").hidden = false;
+if (ok) { document.getElementById("code").textContent = code; document.getElementById("go").href = "rooftopduel://join/" + code; }
+</script>
+</body>
+</html>
